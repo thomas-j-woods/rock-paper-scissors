@@ -1,11 +1,11 @@
 
-
-
+const buttons = document.querySelectorAll('button')
+const list = document.querySelector('ol')
+let playerScore = 0
+let computerScore = 0
 
 function getComputerChoice(){
-
 let computer = Math.floor(Math.random()*3)
-
 if(computer === 0){return "rock"}
 else if(computer === 1){return "paper"}
 else {return "scissors"}
@@ -13,22 +13,28 @@ else {return "scissors"}
 }
 
 
-function getHumanChoice(){
-
-    human = window.prompt("Enter choice")
-    return human
-}
 
 
 
-function playGame(){
 
-    let playerScore = 0
-    let computerScore = 0
+function playGame(buttonChoice){
+    
+    const listItem = document.createElement('li');
+
+    if(playerScore >= 5 || computerScore >= 5){
+        if(computerScore > playerScore) {
+            listItem.textContent='Computer Wins';
+            list.appendChild(listItem);
+            return}
+        else{listItem.textContent='Player Wins'
+            list.appendChild(listItem);
+            return
+        }
+    }
 
         function playRound(){
 
-            const humanChoice = getHumanChoice().toLowerCase()
+            const humanChoice = buttonChoice.toLowerCase()
             const computerChoice = getComputerChoice()
 
             if(humanChoice == computerChoice){console.log(`Tie! (${computerChoice}) No points awarded`)}
@@ -49,12 +55,15 @@ function playGame(){
         }
 
     playRound()
-    playRound()
-    playRound()
-    playRound()
-    playRound()
-
-    return `Player Score: ${playerScore}; Computer Score: ${computerScore}`
+        
+    
+    listItem.textContent = `Player Score: ${playerScore}; Computer Score: ${computerScore}`
+    list.appendChild(listItem)
 }
 
-console.log(playGame())
+buttons.forEach(button => {
+    button.addEventListener('click',() => { 
+        const choice = button.textContent
+        playGame(choice)
+    })  
+})
